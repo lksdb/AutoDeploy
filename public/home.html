@@ -1,0 +1,121 @@
+<html>
+    <head>
+        <title>AutoDeploy</title>
+        <link rel="stylesheet" href="styles.css"> 
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="site-name">AutoDeploy</h1>
+            <form id="deployForm"  action="/submit" method="POST">
+                <input type="text" name="projectLink" class="search-bar" placeholder="Enter your project link...">
+                <button type="submit" id="submit">Deploy</button>
+                <div id="project-container"></div>
+                <div id="responseLink"></div>
+            </form>
+        </div>
+        <script src="script.js"></script>
+
+        <!-- Dockerfile Customization Modal -->
+<div id="dockerModal" style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+">
+    <div style="
+        background: #1f1f1f;
+        width: 520px;
+        max-width: 90%;
+        padding: 25px 30px;
+        border-radius: 10px;
+        font-family: 'Inter', Arial, sans-serif;
+        box-shadow: 0 0 30px rgba(0,0,0,0.45);
+        color: #eaeaea;
+    ">
+
+        <!-- Modal Title -->
+        <h2 style="
+            margin: 0 0 10px 0;
+            font-size: 24px;
+            font-weight: 600;
+            color: #ffffff;
+        ">
+            Customize Dockerfile
+        </h2>
+
+        <!-- Subtitle -->
+        <p style="
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #bbbbbb;
+            font-size: 15px;
+        ">
+            Review and modify your Dockerfile configuration before deployment.
+        </p>
+
+        <!-- Editor -->
+        <label style="font-weight: 600; margin-bottom: 8px; display: block; color: #dddddd;">
+            Dockerfile Content:
+        </label>
+
+        <textarea id="dockerfileEditor" style="
+            width: 100%;
+            height: 300px;
+            margin-top: 5px;
+            padding: 12px;
+            background: #0f0f0f;
+            border: 1px solid #333;
+            color: #eaeaea;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            resize: vertical;
+        ">FROM node:alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+EXPOSE 3000
+CMD ["npm", "start"]</textarea>
+
+        <!-- Buttons -->
+        <div style="text-align: right; margin-top: 15px;">
+
+            <button id="closeModal" style="
+                padding: 8px 14px;
+                margin-right: 10px;
+                background: #333;
+                color: #ccc;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: 0.2s;
+            " onmouseover="this.style.background='#444'" onmouseout="this.style.background='#333'">
+                Cancel
+            </button>
+
+            <button id="saveDockerfile" style="
+                padding: 8px 16px;
+                background: #007bff;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-weight: 600;
+                transition: 0.2s;
+            " onmouseover="this.style.background='#0066d6'" onmouseout="this.style.background='#007bff'">
+                Deploy
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+        
+    </body>
+</html>
